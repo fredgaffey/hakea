@@ -78,9 +78,10 @@ Reading the table:
   115200 (each reply takes 1.9 ms on the wire there, so it collides with the
   next command and the sdStop queue reset). It does not meet the "every record"
   requirement.
-- A 400-MIPS repeat of the 1M/212/1 ms run was still going when this was
-  written. Results, if it finishes: `fc_build/runs/b1000000_r212_d1000_mips400/summary.txt`
-  (not committed).
+- 400-MIPS repeat of 1M/212/1 ms: 13709 sent, 11111 good (81%), 154 ESCR/s,
+  86 CRC bad, Lua avg 75 us, PM Load mean 768, MaxT max 68 ms (no 400-MIPS
+  baseline, so the load figure has nothing to compare against). A faster
+  emulated core helps, but even then about a fifth of the records are lost.
 
 ## Verdict
 
