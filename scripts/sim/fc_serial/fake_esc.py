@@ -8,6 +8,9 @@ import System
 _m = monitor.Machine
 _uart = _m.SystemBus.WhatPeripheralIsAt(0x40004C00)  # uart4 (STM32F7_USART)
 _ok = _uart is not None
+# Reply through the harness's AP_UARTPacer so bytes arrive one frame-time apart at the
+# programmed baud (writing uart4.WriteChar directly lands all 24 bytes in one instant).
+_tx = _m.SystemBus.WhatPeripheralIsAt(0x60000274)  # uart4Host pacer from the generated repl
 _tab = []
 for _i in range(256):
     _c = _i
@@ -34,7 +37,7 @@ def _send(seq):
          0x10, 0x00, 40, 0x48, 0x06, 0x20, 0x03, 45, 0, 0, 0, 0, 0]
     r.append(_crc(r))
     for b in r:
-        _uart.WriteChar(b)
+        _tx.WriteChar(b)
     st['replies'] += 1
 
 def _on_char(b):
@@ -72,5 +75,5 @@ def _on_char(b):
         _f.flush()
 
 _uart.CharReceived += System.Action[System.Byte](_on_char)
-_f.write("fake_esc attached ok=%s delay_us=%s\n" % (_ok, esc_delay_us))
+_f.write("fake_esc attached ok=%s tx=%s delay_us=%s\n" % (_ok, _tx, esc_delay_us))
 _f.flush()
