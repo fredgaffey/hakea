@@ -1,0 +1,5 @@
+# Renode test build of MatekH743-bdshot (FC serial-link feasibility study).
+# Identical to MatekH743-bdshot plus the Lua link script and test defaults in ROMFS.
+include ../MatekH743-bdshot/hwdef.dat
+ROMFS scripts/fc_esc_link.lua libraries/AP_HAL_ChibiOS/hwdef/MatekH743-renode/fc_esc_link.lua
+define AP_BOOTLOADER_FLASHING_ENABLED 0
